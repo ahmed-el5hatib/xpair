@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">XPAIR</string>
+    <string name="tagline">Mirror your phone on your computer, over Wi-Fi.</string>
+    <string name="status_label">Status</string>
+    <string name="status_idle">Not sharing</string>
+    <string name="status_sharing">Sharing your screen</string>
+    <string name="endpoint_label">This phone</string>
+    <string name="endpoint_value">%1$s · port %2$d</string>
+    <string name="endpoint_offline">Not on Wi-Fi. Join the same Wi-Fi as your computer.</string>
+    <string name="control_label">Control</string>
+    <string name="control_off">View only. Control needs the accessibility service.</string>
+    <string name="control_on">Control is on. Taps and swipes from the computer reach this phone.</string>
+    <string name="control_paused">Control is paused by the switch below.</string>
+    <string name="enable_control">Enable control</string>
+    <string name="control_enabled_button">Control enabled</string>
+    <string name="allow_control">Allow control</string>
+    <string name="paired_label">Paired computers</string>
+    <string name="paired_list">%1$s</string>
+    <string name="no_paired">No computers paired yet. They pair automatically the first time they connect.</string>
+    <string name="forget_title">Forget paired computers?</string>
+    <string name="forget_message">This removes the pairing for: %1$s. Those computers will have to pair again.</string>
+    <string name="forget_confirm">Forget</string>
+    <string name="forget_button">Forget all</string>
+    <string name="start_sharing">Start sharing</string>
+    <string name="stop_sharing">Stop sharing</string>
+    <string name="consent_cancelled">Screen sharing was cancelled.</string>
+    <string name="accessibility_hint">Find XPAIR in the list and turn it on.</string>
+    <string name="accessibility_manual">Open Settings, Accessibility, and enable XPAIR.</string>
+    <string name="control_service_label">XPAIR control</string>
+    <string name="accessibility_description">Lets a paired computer tap and swipe on this phone while mirroring. Only used while you are sharing your screen.</string>
+    <string name="channel_name">Screen sharing</string>
+    <string name="channel_desc">Shown while XPAIR is mirroring this phone.</string>
+    <string name="notif_starting">Starting…</string>
+    <string name="notif_sharing">Sharing your screen</string>
+    <string name="notif_waiting">Waiting for a computer</string>
+    <string name="notif_mirroring">Mirroring to %1$s</string>
+    <string name="action_stop">Stop</string>
+    <string name="paired_title">Computer paired</string>
+    <string name="paired_text">%1$s can now mirror this phone.</string>
+    <string name="footer_hint">Keep this screen on while you share. Each session starts with a tap on this phone, because Android asks for permission every time.</string>
+</resources>

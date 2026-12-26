@@ -1,0 +1,26 @@
+appId: com.el5hatib.xpair
+productName: XPAIR
+copyright: Copyright (c) 2026 Ahmed Elkhatib
+directories:
+  output: release
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - package.json
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: XPAIR
+  artifactName: XPAIR-Setup-${version}.exe
+publish:
+  provider: github
+  owner: ahmed-el5hatib
+  repo: xpair
