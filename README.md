@@ -42,6 +42,10 @@ v0.1 works on one Wi-Fi network. Mirroring the phone while you are away from hom
 
 Not in v0.1 yet: audio, clipboard, file transfer, multi-device mirroring.
 
+The desktop client has been tested against a scripted phone that streams a real H.264
+clip, which covers pairing, encryption, decoding and painting. The phone half has not
+been run on a device yet.
+
 ## Build from source
 
 Android, with JDK 17 and the Android SDK 34:

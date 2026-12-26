@@ -65,7 +65,7 @@ Everything after `AUTH_OK` is encrypted. Two schemes, chosen per frame type:
 | 0x05 | AUTH_OK | phone to desktop | JSON |
 | 0x06 | ERROR | both | JSON `{"message":"..."}` |
 | 0x10 | STATE | phone to desktop | JSON |
-| 0x11 | VIDEO_CONFIG | phone to desktop | JSON |
+| 0x11 | VIDEO_CONFIG | phone to desktop | `counter(8) + flags(1) + json` |
 | 0x12 | VIDEO_FRAME | phone to desktop | `counter(8) + flags(1) + annexb` |
 | 0x13 | REQUEST_KEYFRAME | desktop to phone | empty |
 | 0x20 | INPUT | desktop to phone | JSON |
@@ -91,7 +91,8 @@ enabled, or the user turned control off in the app. The desktop shows a plain
 ```
 
 Sent whenever the encoder format changes: on session start, on rotation and on
-resolution change. `csd-0` and `csd-1` are the raw `MediaCodec` codec-specific data
+resolution change. It uses the same envelope as a video frame, with the flags byte
+always zero. `csd-0` and `csd-1` are the raw `MediaCodec` codec-specific data
 (SPS/PPS with start codes), which the desktop converts to `avcC` for WebCodecs.
 
 ### VIDEO_FRAME

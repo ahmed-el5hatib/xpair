@@ -43,3 +43,19 @@ git tag v0.1.1 && git push origin v0.1.1
 
 The build workflow then publishes one release containing `XPAIR.apk`, `XPAIR-Setup-<version>.exe`
 and `latest.yml`, which is what the desktop updater reads.
+
+## Testing without a phone
+
+`tools/fake-phone.js` speaks the phone half of the protocol and streams a real
+H.264 clip, so the desktop client can be exercised with no device attached:
+
+```
+ffmpeg -f lavfi -i "testsrc2=size=540x1170:rate=30:duration=2" \
+  -c:v libx264 -profile:v baseline -pix_fmt yuv420p -g 30 -f h264 /tmp/test.h264
+node tools/fake-phone.js &
+cd desktop && npm run build && ./node_modules/.bin/electron .
+```
+
+Then connect to 127.0.0.1 in the app. It proves pairing, the handshake, both
+encryption schemes, decoding and painting. It does not prove anything about
+MediaProjection, MediaCodec, NSD or gesture injection on a real phone.

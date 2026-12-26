@@ -214,11 +214,14 @@ export class XpairClient extends EventEmitter {
     switch (type) {
       case T.VIDEO_CONFIG: {
         const plain = this.decryptVideo(body)
-        if (!plain) return
+        if (!plain || plain.length < 2) return
+        // The envelope carries a flags byte like every video frame; a config sent
+        // without one is still accepted.
+        const json = plain[0] === 0x7b ? plain : plain.subarray(1)
         try {
-          this.emit('config', JSON.parse(plain.toString('utf8')) as VideoConfig)
+          this.emit('config', JSON.parse(json.toString('utf8')) as VideoConfig)
         } catch {
-          // ignore malformed config
+          this.emit('error', 'The phone sent an unreadable video configuration.')
         }
         return
       }
