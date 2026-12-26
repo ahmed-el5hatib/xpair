@@ -2,6 +2,8 @@
 
 Mirror and control your Android phone from your computer, over your Wi-Fi. No USB, no ADB, no account.
 
+![The XPAIR desktop app](docs/desktop.png)
+
 XPAIR is two small apps that find each other on the local network:
 
 - **XPAIR for Android** captures the screen with MediaProjection, encodes it with the phone's hardware H.264 encoder and sends it over an encrypted TCP connection.
