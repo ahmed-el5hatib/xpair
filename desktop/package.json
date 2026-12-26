@@ -3,7 +3,7 @@
   "productName": "XPAIR",
   "version": "0.1.0",
   "description": "Mirror and control your Android phone from your computer, over Wi-Fi.",
-  "main": "dist-electron/main.js",
+  "main": "dist-electron/index.js",
   "author": {
     "name": "Ahmed Elkhatib",
     "email": "a.mahmoud@fci.luxor.edu.eg"
